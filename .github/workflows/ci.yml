@@ -36,7 +36,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           registry-url: https://npm.pkg.github.com/
-          node-version: lts/*
+          # Playwright 1.57 hangs while extracting browsers on Node 26.
+          node-version: "24"
           cache: "pnpm"
 
       - name: Install dependencies
